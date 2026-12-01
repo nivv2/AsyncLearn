@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ViewModels"
+    x:Class="Views.TasksPage"
+    x:DataType="vm:TasksViewModel"
+    Title="Async Tasks">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label
+            Text="Async Tasks Manager"
+            FontSize="26"
+            FontAttributes="Bold"
+            HorizontalOptions="Center" />
+
+        <Button
+            Text="Task Start"
+            Command="{Binding StartTaskCommand}"
+            BackgroundColor="Green"
+            TextColor="White" />
+
+        <Label
+            Text="{Binding CompletedTasksCount, StringFormat='Completed Tasks: {0}'}"
+            FontSize="18"
+            HorizontalOptions="Center" />
+
+        <Button
+            Text="Clear All"
+            Command="{Binding ClearAllCommand}"
+            BackgroundColor="DarkRed"
+            TextColor="White" />
+
+        <CollectionView
+            ItemsSource="{Binding Tasks}"
+            SelectionMode="None"
+            VerticalOptions="FillAndExpand">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:TaskItemViewModel">
+
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="*,Auto"
+                        RowDefinitions="Auto,Auto,Auto">
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Text="{Binding StatusText}"
+                            FontSize="16"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Text="{Binding TaskId, StringFormat='Task #{0}'}" />
+
+                        <ProgressBar
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Progress="{Binding Progress}"
+                            ProgressColor="Green"
+                            VerticalOptions="Center" />
+
+                        <Button
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="Cancel"
+                            Command="{Binding CancelCommand}"
+                            IsEnabled="{Binding IsCancelEnabled}"
+                            BackgroundColor="OrangeRed"
+                            TextColor="White" />
+
+                        <BoxView
+                            Grid.Row="2"
+                            Grid.ColumnSpan="2"
+                            HeightRequest="1"
+                            BackgroundColor="LightGray"
+                            Margin="0,10,0,0" />
+
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button
+            Text="Back to Home"
+            Command="{Binding GoHomeCommand}"
+            BackgroundColor="Gray"
+            TextColor="White" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
+    

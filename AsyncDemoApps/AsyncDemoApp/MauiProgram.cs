@@ -1,4 +1,7 @@
-﻿using Microsoft.Extensions.Logging;
+﻿
+using Microsoft.Extensions.Logging;
+using ViewModels;
+using Views;
 
 namespace AsyncDemoApp
 {
@@ -7,6 +10,7 @@ namespace AsyncDemoApp
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
@@ -14,11 +18,9 @@ namespace AsyncDemoApp
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
-
+            builder.Services.AddTransient<TasksViewModel>();
+            builder.Services.AddTransient<TasksPage>();
+            builder.Logging.AddDebug();
             return builder.Build();
         }
     }
